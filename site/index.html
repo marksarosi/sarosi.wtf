@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sarosi.wtf</title>
+<meta name="description" content="Things Mark Sarosi makes: a fish tank you feed from your phone, everyday objects made from Cybertruck steel, and an 8-bit truck game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ed1512'/><path fill='%23fff' d='M4 4h3v8H4zM9 4h3v3H9zM9 9h3v3H9z'/></svg>">
+<style>
+  @font-face { font-family: Grotesk; src: url(space-grotesk-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: Inter; src: url(inter-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Inter; src: url(inter-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: Silk; src: url(silkscreen-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: P2P; src: url(press-start-2p-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+  /* A sticker-bombed bento: three big blocks, each in its own project's world. */
+  :root { --bg: #f3f1ec; --ink: #111; --red: #ed1512; --fish: #003226; --cream: #fcf1de; --steel: #c9cccd; --cyber: #e8501e; --night: #0a0814; --yellow: #ffd23f; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--ink); font: 400 16px/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+
+  /* ---- header: the giant wordmark ---- */
+  header { padding-block: max(28px, env(safe-area-inset-top, 0px)) 22px; position: relative; }
+  .mark { margin: 0; font: 700 clamp(64px, 17vw, 232px)/.78 Grotesk, system-ui, sans-serif; letter-spacing: -.065em; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 .06em; }
+  .mark .wtf { display: inline-block; background: var(--red); color: #fff; padding: .02em .1em .1em .06em; border-radius: .08em; transform: rotate(-4deg) translateY(-.04em); box-shadow: .04em .05em 0 var(--ink); letter-spacing: -.05em; }
+  .under { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+  .under p { margin: 0; font: 500 clamp(17px, 2.2vw, 22px)/1.3 Inter, sans-serif; max-width: 30ch; }
+  .under .by { font: 12px P2P, monospace; color: #555; }
+
+  /* ---- ticker ---- */
+  .ticker { background: var(--ink); color: var(--yellow); overflow: hidden; border-block: 3px solid var(--ink); transform: rotate(-1.2deg); margin: 18px -30px 34px; }
+  .ticker div { display: flex; width: max-content; animation: tick 28s linear infinite; }
+  .ticker span { font: 16px/1 Silk, monospace; letter-spacing: .06em; padding: 14px 0; white-space: nowrap; }
+  .ticker span::after { content: '✦'; color: var(--red); margin: 0 22px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ---- bento ---- */
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(300px, auto); gap: 18px; }
+  .blk { position: relative; overflow: hidden; border-radius: 22px; color: inherit; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: clamp(20px, 3vw, 32px); min-height: 340px; border: 3px solid var(--ink); box-shadow: 7px 8px 0 var(--ink); transition: transform .25s cubic-bezier(.2,.9,.3,1.3), box-shadow .25s; isolation: isolate; }
+  .blk:hover, .blk:focus-visible { transform: translate(-3px, -4px) rotate(-.6deg); box-shadow: 11px 13px 0 var(--ink); outline: none; }
+  .blk:focus-visible { box-shadow: 11px 13px 0 var(--ink), 0 0 0 4px var(--red); }
+  .fish { grid-column: span 2; background: var(--fish); color: var(--cream); }
+  .cyber { grid-row: span 2; background: #8d9396; }
+  .truck { grid-column: span 2; background: var(--night); color: #fff; }
+  @media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } .cyber { grid-row: auto; grid-column: span 2; min-height: 520px; } }
+  @media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .fish, .truck, .cyber { grid-column: auto; } }
+
+  .blk h2 { margin: 0; position: relative; z-index: 2; }
+  .blk p { position: relative; z-index: 2; margin: 10px 0 0; font-size: 15px; max-width: 34ch; }
+  .go { position: relative; z-index: 2; margin-top: 18px; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; font: 500 14px Inter, sans-serif;
+    padding: 10px 16px; border-radius: 999px; border: 2px solid currentColor; }
+  .go i { font-style: normal; transition: transform .2s; }
+  .blk:hover .go i { transform: translateX(4px); }
+  .sticker { position: absolute; z-index: 3; display: grid; place-items: center; text-align: center; border-radius: 50%; font: 9px/1.35 P2P, monospace; box-shadow: 3px 4px 0 rgba(0,0,0,.35); }
+
+  /* Feed the Fish: a window onto the tank, fish swimming across the block, bubbles */
+  .fish .window { position: absolute; z-index: 0; inset: 22px 22px auto auto; width: 58%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; border: 3px solid var(--cream); transform: rotate(2.5deg); box-shadow: 6px 7px 0 rgba(0,0,0,.35); }
+  .fish .window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fish .stack { position: relative; z-index: 2; width: min(42%, 230px); image-rendering: pixelated; filter: drop-shadow(4px 5px 0 rgba(0,0,0,.35)); }
+  .fish p { color: #d9f0e4; }
+  .swim { position: absolute; z-index: 1; left: -60px; width: 46px; image-rendering: pixelated; animation: swim 11s linear infinite; }
+  .swim.s2 { width: 32px; animation-duration: 15s; animation-delay: -6s; }
+  .swim.s3 { width: 26px; animation-duration: 19s; animation-delay: -12s; }
+  @keyframes swim { from { transform: translateX(0) translateY(0); } 50% { transform: translateX(calc(50vw + 200px)) translateY(-14px); } to { transform: translateX(calc(100vw + 400px)) translateY(0); } }
+  .bub { position: absolute; z-index: 1; width: 10px; height: 10px; border: 2px solid rgba(252,241,222,.55); border-radius: 50%; animation: bub 6s ease-in infinite; }
+  @keyframes bub { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-320px); opacity: 0; } }
+  .fish .sticker { width: 100px; height: 100px; background: var(--red); color: #fff; right: 14px; top: 14px; transform: rotate(12deg); }
+
+  /* Cyberstuff: a workshop sheet of raw steel, caution tape, graffiti sprayed on the metal, the dustpan */
+  .cyber { justify-content: flex-start; padding: 0; color: #f2f2f2; }
+  .cyber .sheet { position: absolute; inset: 0; z-index: 0; background:
+      radial-gradient(circle at 14px 14px, #3c4144 3px, transparent 4px),
+      radial-gradient(circle at calc(100% - 14px) 14px, #3c4144 3px, transparent 4px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, rgba(0,0,0,.05) 2px 4px),
+      linear-gradient(160deg, #b9bec0, #7d8386 55%, #a3a8ab); }
+  .cyber .tape { position: relative; z-index: 4; flex: none; width: calc(100% + 60px); margin-left: -30px; height: 34px; display: grid; place-items: center;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, var(--ink) 18px 36px); border-block: 3px solid var(--ink); }
+  .cyber .tape span { background: var(--ink); color: var(--yellow); font: 10px/1 P2P, monospace; padding: 5px 8px; letter-spacing: .06em; white-space: nowrap; }
+  .cyber .t1 { margin-top: 30px; transform: rotate(-5deg); }
+  .cyber .t2 { margin-top: -26px; transform: rotate(4deg); }
+  .cyber .art { position: relative; z-index: 2; flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 0 0; }
+  .cyber .logo { position: relative; z-index: 1; width: 108%; max-width: none; transform: rotate(-4deg); }
+  .cyber .pan { position: relative; z-index: 3; width: 84%; max-width: 460px; margin: -9% 0 0; transform: rotate(-8deg); filter: drop-shadow(0 18px 10px rgba(0,0,0,.45)); }
+  .cyber .body { position: relative; z-index: 5; flex: none; padding: 22px clamp(20px, 3vw, 32px) clamp(20px, 3vw, 28px); background: var(--ink); border-top: 3px solid var(--yellow); }
+  .cyber h2 { font: 400 clamp(18px, 1.9vw, 22px)/1.2 P2P, monospace; color: var(--yellow); text-transform: uppercase; }
+  .cyber p { color: #e6e6e6; }
+  .cyber .go { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  @media (max-width: 900px) and (min-width: 601px) { .cyber .art { flex-direction: row; gap: 0; padding: 10px 20px; } .cyber .logo { width: 55%; } .cyber .pan { width: 45%; margin: 0 0 0 -6%; } }
+
+  /* Keep Truckin': the night road, moving */
+  .truck .scene { position: absolute; inset: 0; z-index: 0; }
+  .truck .scene svg { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; min-width: 62%; image-rendering: pixelated; }
+  .dash { animation: dash .6s steps(4) infinite; }
+  @keyframes dash { to { transform: translateX(-10px); } }
+  .tw { animation: tw 2.4s steps(2) infinite; }
+  .tw.b { animation-delay: -1.2s; }
+  @keyframes tw { 50% { opacity: .25; } }
+  .bounce { animation: bounce .5s steps(2) infinite; }
+  @keyframes bounce { 50% { transform: translateY(-.5px); } }
+  .truck h2 { font: clamp(34px, 4.6vw, 58px)/1 Silk, monospace; color: var(--yellow); text-shadow: 3px 3px 0 #b2440f; letter-spacing: .02em; }
+  .truck h2 small { display: block; margin-top: 10px; font: 14px Silk, monospace; color: #fff; text-shadow: none; letter-spacing: .14em; }
+  .truck p { color: #cfc8ff; }
+  .truck .go { color: var(--yellow); background: var(--night); }
+  .truck .sticker { width: 92px; height: 92px; background: var(--yellow); color: var(--ink); left: 44%; top: 24px; transform: rotate(-10deg); }
+
+  footer { margin: 56px 0 0; padding: 22px 0 max(28px, env(safe-area-inset-bottom, 0px)); border-top: 3px solid var(--ink); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 10px/1.6 P2P, monospace; }
+  @media (max-width: 600px) {
+    .fish .window { position: relative; inset: auto; width: 100%; margin-bottom: 18px; }
+    .fish .sticker { right: 14px; bottom: auto; top: 14px; width: 84px; height: 84px; font-size: 8px; }
+    .truck .scene svg { min-width: 100%; height: 62%; top: 0; bottom: auto; }
+    .truck { min-height: 460px; }
+    .bub { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ticker div, .swim, .bub, .dash, .tw, .bounce { animation: none; } .swim { left: 40%; } .blk { transition: none; } }
+
+  /* IYNYKYK-style mono for tile text */
+  .blk p { font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; text-transform: uppercase; letter-spacing: .04em; max-width: 36ch; }
+  .fish p, .truck p { max-width: min(36ch, 44%); }
+  @media (max-width: 600px) { .fish p, .truck p { max-width: none; } }
+  .go { font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace !important; text-transform: uppercase; letter-spacing: .06em; }
+  .iyn { grid-column: span 3; background: #fff; color: #111; border: 3px solid var(--ink); flex-direction: row; align-items: stretch; justify-content: space-between; padding: 0 !important; min-height: 300px; }
+  .iyn .txt { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px,3vw,36px); font: 11px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; text-transform: uppercase; letter-spacing: .04em; }
+  .iyn .top { color: #999; }
+  .iyn h2 { font: 700 clamp(40px,7vw,96px)/.9 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; letter-spacing: -.02em; margin: 14px 0 0; }
+  .iyn p { color: #111; margin-top: 16px; }
+  .iyn .price { color: #999; margin-top: 6px; }
+  .iyn .go { background: #111; color: #fff; border-color: #111; }
+  .iyn .pic { flex: 0 0 42%; background: #fff; display: grid; place-items: center; border-left: 3px solid var(--ink); }
+  .iyn .pic img { width: 62%; max-width: 280px; padding: 20px 0; height: auto; display: block; }
+  @media (max-width: 900px) { .iyn { grid-column: span 2; } }
+  @media (max-width: 600px) { .iyn { grid-column: auto; flex-direction: column-reverse; } .iyn .pic { border-left: 0; border-bottom: 3px solid var(--ink); padding: 18px 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="mark">sarosi<span class="wtf">.wtf</span></h1>
+    <div class="under">
+      <p>Odd little things I make, mostly to see if they'd work.</p>
+      <span class="by">BY MARK SAROSI</span>
+    </div>
+  </header>
+</div>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>FEED THE FISH</span><span>CYBERTRUCK DUSTPANS</span><span>8-BIT V8</span><span>SHAKE YOUR PHONE</span><span>MORE ON THE WAY</span>
+  <span>FEED THE FISH</span><span>CYBERTRUCK DUSTPANS</span><span>8-BIT V8</span><span>SHAKE YOUR PHONE</span><span>MORE ON THE WAY</span>
+</div></div>
+
+<div class="wrap">
+  <main class="bento">
+    <a class="blk fish" href="https://fishtank.sarosi.wtf">
+      <div class="window"><img src="img/fishtank-wide.jpg" alt="The live tank: red fish over a moss-covered truck and brand props"></div>
+      <svg class="swim" style="top:16%" viewBox="0 0 12 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ed1512" d="M3 1h5v1h2v1h1v1h-1v1H8v1H3V5H1v1H0V1h1v1h2z"/><path fill="#fcf1de" d="M8 2h1v1H8z"/></svg>
+      <svg class="swim s2" style="top:58%" viewBox="0 0 12 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff7a5c" d="M3 1h5v1h2v1h1v1h-1v1H8v1H3V5H1v1H0V1h1v1h2z"/><path fill="#fcf1de" d="M8 2h1v1H8z"/></svg>
+      <svg class="swim s3" style="top:38%" viewBox="0 0 12 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ed1512" d="M3 1h5v1h2v1h1v1h-1v1H8v1H3V5H1v1H0V1h1v1h2z"/><path fill="#fcf1de" d="M8 2h1v1H8z"/></svg>
+      <span class="bub" style="right:30%;bottom:6%"></span><span class="bub" style="right:18%;bottom:4%;animation-delay:-2s;width:7px;height:7px"></span><span class="bub" style="right:8%;bottom:10%;animation-delay:-4s"></span>
+      <span class="sticker">SCAN<br>SHAKE<br>FEED</span>
+      <h2><img class="stack" src="img/fish-logo.png" alt="Feed the Fish"></h2>
+      <p>A fish tank for the big screen. Send a photo, words or a drawing from your phone, shake it in, and watch them eat it.</p>
+      <span class="go">Open the tank <i>→</i></span>
+    </a>
+
+    <a class="blk cyber" href="https://cyberstuff.co">
+      <span class="sheet" aria-hidden="true"></span>
+      <span class="tape t1" aria-hidden="true"><span>CAUTION: SHARP ANGLES</span></span>
+      <span class="art"><img class="logo" src="img/cyber-logo.png" alt=""><img class="pan" src="img/cyber-pan-cut.webp" alt="A dustpan folded from unpainted Cybertruck steel"></span>
+      <span class="tape t2" aria-hidden="true"><span>MADE FROM A CYBERTRUCK</span></span>
+      <span class="body"><h2>Cyberstuff</h2>
+      <p>Everyday objects made from Cybertruck steel. Same panels, same angles, much smaller plans.</p>
+      <span class="go">See the collection <i>→</i></span></span>
+    </a>
+
+    <a class="blk truck" href="https://truckin.sarosi.wtf">
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 80 40" shape-rendering="crispEdges">
+          <g fill="#fff7d6"><path class="tw" d="M8 5h1v1H8zM30 9h1v1h-1zM55 4h1v1h-1zM72 11h1v1h-1z"/><path class="tw b" d="M19 13h1v1h-1zM44 7h1v1h-1zM64 15h1v1h-1zM36 2h1v1h-1z"/></g>
+          <path fill="#fff1b8" d="M67 2h4v1h1v1h1v3h-1v1h-1v1h-4V8h-1V7h-1V4h1V3h1z"/><path fill="#0a0814" d="M69 2h3v1h1v4h-1v1h-3V7h-1V4h1V3z"/>
+          <path fill="#151229" d="M0 25h80v15H0z"/><path fill="#26214a" d="M0 25h80v2H0z"/>
+          <g class="dash" fill="#ffd23f"><path d="M0 33h5v1H0zM10 33h5v1h-5zM20 33h5v1h-5zM30 33h5v1h-5zM40 33h5v1h-5zM50 33h5v1h-5zM60 33h5v1h-5zM70 33h5v1h-5zM80 33h5v1h-5z"/></g>
+          <g class="bounce">
+            <path fill="#c8261c" d="M30 24h11v-5h8l4 5h7v6H30z"/><path fill="#8a160f" d="M30 28h30v2H30z"/>
+            <path fill="#8fd3ff" d="M42 20h5l3 4h-8z"/><path fill="#ffd23f" d="M58 25h2v2h-2z"/>
+          </g>
+          <path fill="#0b0b0b" d="M33 28h5v5h-5zM52 28h5v5h-5z"/><path fill="#8a8a8a" d="M35 30h1v1h-1zM54 30h1v1h-1z"/>
+        </svg>
+      </div>
+      <span class="sticker">ASK<br>FOR THE<br>PASS-<br>WORD</span>
+      <h2>8-BIT V8<small>KEEP TRUCKIN'</small></h2>
+      <p>A little driving game with a big engine. It's behind a password for now.</p>
+      <span class="go">Start your engine <i>→</i></span>
+    </a>
+    <a class="blk iyn" href="https://www.iynykyk.com">
+      <span class="txt"><span><span class="top">IYNYKYK · NOT AN OFFICE</span>
+      <h2>IYNYKYK</h2>
+      <p>The sweatshirt for people who get it.</p>
+      <span class="price">CREWNECK · $60 · XS–XXL</span></span>
+      <span class="go">Shop the crewneck <i>→</i></span></span>
+      <span class="pic"><img src="img/iynykyk-crewneck.webp" alt="Royal blue crewneck sweatshirt with IYNYKYK arched across the chest in orange and white letters"></span>
+    </a>
+  </main>
+
+  <footer><span>© 2026 MARK SAROSI</span><span>MORE ON THE WAY ✦</span></footer>
+</div>
+</body>
+</html>
