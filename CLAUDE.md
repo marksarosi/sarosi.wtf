@@ -1,8 +1,9 @@
 # sarosi.wtf: notes for Claude
 
-The owner's projects landing page. Read README.md for the layout. Ship with
-`python3 scripts/deploy.py` (Netlify site `sarosi-home`, id
-`81850f8a-35a5-4e2b-9b68-2cdba4742c9f`). Never ask the owner to paste a token in chat.
+The owner's projects landing page. Read README.md for the layout. Ship by pushing to `main`:
+Netlify site `sarosi-home` (id `81850f8a-35a5-4e2b-9b68-2cdba4742c9f`) auto-deploys `site/`.
+`python3 scripts/deploy.py` is a fallback. Check Netlify's deploy list for manual uploads
+before pushing, so nothing gets overwritten. Never ask the owner to paste a token in chat.
 
 ## Decisions already made (don't undo without asking)
 

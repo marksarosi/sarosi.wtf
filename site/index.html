@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>sarosi.wtf</title>
-<meta name="description" content="Things Mark Sarosi makes: a fish tank you feed from your phone, everyday objects made from Cybertruck steel, and an 8-bit truck game.">
+<meta name="description" content="Things Mark Sarosi makes: a fish tank you feed from your phone, everyday objects made from Cybertruck steel, an 8-bit truck game and a mole who remembers everything.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ed1512'/><path fill='%23fff' d='M4 4h3v8H4zM9 4h3v3H9zM9 9h3v3H9z'/></svg>">
 <style>
   @font-face { font-family: Grotesk; src: url(space-grotesk-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
   @font-face { font-family: Inter; src: url(inter-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
   @font-face { font-family: Inter; src: url(inter-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
   @font-face { font-family: Silk; src: url(silkscreen-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+  @font-face { font-family: Slam; src: url(bungee.woff2) format('woff2'); font-display: swap; }
   @font-face { font-family: P2P; src: url(press-start-2p-latin-400-normal.woff2) format('woff2'); font-display: swap; }
   /* A sticker-bombed bento: three big blocks, each in its own project's world. */
   :root { --bg: #f3f1ec; --ink: #111; --red: #ed1512; --fish: #003226; --cream: #fcf1de; --steel: #c9cccd; --cyber: #e8501e; --night: #0a0814; --yellow: #ffd23f; }
@@ -104,6 +105,33 @@
   .truck .go { color: var(--yellow); background: var(--night); }
   .truck .sticker { width: 92px; height: 92px; background: var(--yellow); color: var(--ink); left: 44%; top: 24px; transform: rotate(-10deg); }
 
+  /* Blank-a-Mole: the slot machine, him looking up at it */
+  .mole { grid-column: span 2; background: #0b7fe0; color: #fff; flex-direction: row; align-items: stretch; justify-content: space-between; padding: 0 !important; min-height: 340px; }
+  .mole .txt { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(22px,3vw,36px); position: relative; z-index: 2; }
+  .mole h2 { font: clamp(40px,6.4vw,88px)/.9 Slam, system-ui, sans-serif; color: #ffd23f; text-shadow: 4px 5px 0 var(--ink); letter-spacing: -.01em; }
+  .mole h2 span { display: block; color: #fff; }
+  .mole p { color: #e4f1ff; margin-top: 16px; max-width: none; }
+  @media (min-width: 420px) { .mole p { white-space: nowrap; } }
+  .mole .go { background: #ed1512; color: #fff; border-color: var(--ink); box-shadow: 3px 4px 0 var(--ink); }
+  .mole .pic { flex: 0 0 36%; position: relative; border-left: 3px solid var(--ink); background: #0a6162 url(img/mole-slot.webp) center bottom / cover no-repeat; image-rendering: pixelated; }
+  .mole .sticker { width: 96px; height: 96px; background: #ffd23f; color: var(--ink); left: -48px; top: 26px; transform: rotate(-12deg); }
+  @media (max-width: 900px) { .mole, .fwc { grid-column: span 2; } .mole .pic { flex-basis: 40%; } }
+  @media (max-width: 600px) { .mole { grid-column: auto; flex-direction: column-reverse; } .mole .pic { flex: none; border-left: 0; border-bottom: 3px solid var(--ink); background-position: center bottom; height: 520px; } .mole .sticker { left: auto; right: 14px; top: 14px; width: 84px; height: 84px; font-size: 8px; } }
+
+  /* Furry Woodland Creature: his sign, then the lawn, him popping up */
+  .fwc { background: #3c7720; color: #fff; padding: 0 !important; justify-content: flex-start; }
+  .fwc .sign { display: block; border-bottom: 3px solid var(--ink); background: linear-gradient(#2f8fd6, #5fb4ec); }
+  .fwc .sign img { display: block; width: 100%; height: auto; max-height: 260px; object-fit: contain; }
+  .fwc .lawn { position: relative; flex: 1 0 auto; min-height: 120px; }
+  .fwc .hole { position: absolute; right: 18px; bottom: 16px; width: 120px; image-rendering: pixelated; }
+  .fwc .pop { position: absolute; right: 31px; bottom: 34px; width: 94px; image-rendering: pixelated; animation: pop 2.6s steps(1) infinite; clip-path: inset(0 0 0 0); }
+  @keyframes pop { 0%, 55% { transform: translateY(0); } 56%, 100% { transform: translateY(46px); opacity: 0; } }
+  .fwc .body { position: relative; z-index: 2; padding: 0 clamp(20px,3vw,28px) clamp(20px,3vw,28px); margin-top: -96px; }
+  .blk.fwc p { color: #eaf7dd; max-width: calc(100% - 130px); }
+  .fwc .go { background: #ffd23f; color: var(--ink); border-color: var(--ink); box-shadow: 3px 4px 0 var(--ink); }
+  @media (max-width: 600px) { .fwc { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) { .fwc .pop { animation: none; } }
+
   footer { margin: 56px 0 0; padding: 22px 0 max(28px, env(safe-area-inset-bottom, 0px)); border-top: 3px solid var(--ink); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 10px/1.6 P2P, monospace; }
   @media (max-width: 600px) {
     .fish .window { position: relative; inset: auto; width: 100%; margin-bottom: 18px; }
@@ -145,8 +173,8 @@
 </div>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>FEED THE FISH</span><span>CYBERTRUCK DUSTPANS</span><span>8-BIT V8</span><span>SHAKE YOUR PHONE</span><span>MORE ON THE WAY</span>
-  <span>FEED THE FISH</span><span>CYBERTRUCK DUSTPANS</span><span>8-BIT V8</span><span>SHAKE YOUR PHONE</span><span>MORE ON THE WAY</span>
+  <span>FEED THE FISH</span><span>CYBERTRUCK DUSTPANS</span><span>8-BIT V8</span><span>SHAKE YOUR PHONE</span><span>BLANK-A-MOLE</span><span>FURRY WOODLAND CREATURE</span><span>MORE ON THE WAY</span>
+  <span>FEED THE FISH</span><span>CYBERTRUCK DUSTPANS</span><span>8-BIT V8</span><span>SHAKE YOUR PHONE</span><span>BLANK-A-MOLE</span><span>FURRY WOODLAND CREATURE</span><span>MORE ON THE WAY</span>
 </div></div>
 
 <div class="wrap">
@@ -191,6 +219,19 @@
       <h2>8-BIT V8<small>KEEP TRUCKIN'</small></h2>
       <p>A little driving game with a big engine. It's behind a password for now.</p>
       <span class="go">Start your engine <i>→</i></span>
+    </a>
+    <a class="blk mole" href="https://mole.sarosi.wtf">
+      <span class="txt">
+      <h2>BLANK<span>-A-MOLE</span></h2>
+      <p>Whack. Vac. Slack. Jack. Rack. Guac.</p>
+      <span class="go">Pull the lever <i>→</i></span></span>
+      <span class="pic" role="img" aria-label="A carnival slot machine reading WHACK-A-MOLE, the mole looking up at it from his hole"><span class="sticker">PULL<br>THE<br>LEVER</span></span>
+    </a>
+    <a class="blk fwc" href="https://furrywoodlandcreature.com">
+      <span class="sign"><img src="img/fwc-sign.webp" alt="Furry Woodland Creature"></span>
+      <span class="lawn" aria-hidden="true"><img class="hole" src="img/fwc-hole.png" alt=""><img class="pop" src="img/fwc-mole.png" alt=""></span>
+      <span class="body"><p>Hit the mole. Not the skunk.</p>
+      <span class="go">Grab the mallet <i>→</i></span></span>
     </a>
     <a class="blk iyn" href="https://www.iynykyk.com">
       <span class="txt"><span><span class="top">IYNYKYK · NOT AN OFFICE</span>

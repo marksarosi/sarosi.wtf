@@ -8,6 +8,8 @@ A single static page: a big wordmark, a ticker, and a bento grid of project tile
 | Feed the Fish | https://fishtank.sarosi.wtf |
 | Cyberstuff | https://cyberstuff.co |
 | Keep Truckin' (8-BIT V8) | https://truckin.sarosi.wtf |
+| Blank-a-Mole | https://mole.sarosi.wtf |
+| Furry Woodland Creature | https://furrywoodlandcreature.com |
 | IYNYKYK | https://www.iynykyk.com |
 
 ## Files
@@ -19,9 +21,6 @@ A single static page: a big wordmark, a ticker, and a bento grid of project tile
 
 ## Deploy
 
-```
-python3 scripts/deploy.py
-```
-
-Uploads `site/` to the Netlify site `sarosi-home`. It needs a Netlify personal access
-token in `NETLIFY_AUTH_TOKEN` (or one injected by the environment). There's no build step.
+Netlify (site `sarosi-home`) is linked to this repo. Every push to `main` goes live on its own,
+publishing the `site/` folder with no build step. Don't drag-and-drop uploads in Netlify: the
+next push replaces them. `scripts/deploy.py` is a manual fallback.
